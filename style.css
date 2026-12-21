@@ -101,3 +101,5 @@ nav .on::before{content:"";position:absolute;left:13px;top:-1px;border:6px solid
 #q,#say{transition:opacity .6s}.quiet #say,.quiet #q{opacity:0}
 ::selection{background:rgba(210,58,42,.25)}
 #dbg{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#000c;color:#7CFC9A;font:600 11px/1.3 var(--mono);padding:3px 6px 4px calc(6px + env(safe-area-inset-left));pointer-events:none}
+#inst{margin-top:14px;padding:10px 12px;background:#E8EEF0;border-radius:3px;font-size:14px;color:var(--ink)}#inst b{font-weight:600}
+#start #instb{background:var(--paper);color:var(--ink);border-color:var(--enamel-solid)}#start #instb small{color:var(--ink2)}
