@@ -100,3 +100,4 @@ nav .on::before{content:"";position:absolute;left:13px;top:-1px;border:6px solid
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #q,#say{transition:opacity .6s}.quiet #say,.quiet #q{opacity:0}
 ::selection{background:rgba(210,58,42,.25)}
+#dbg{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#000c;color:#7CFC9A;font:600 11px/1.3 var(--mono);padding:3px 6px 4px calc(6px + env(safe-area-inset-left));pointer-events:none}
