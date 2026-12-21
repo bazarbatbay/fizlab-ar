@@ -1,0 +1,7 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>ФизЛаб AR</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ФизЛаб AR"><meta name="theme-color" content="#1F2B5E"><link rel="stylesheet" href="style.css"></head><body>
+<video playsinline muted autoplay></video><canvas></canvas>
+<nav aria-label="Опыты"></nav><div id="info"></div><div id="bot"><div id="q"></div><div id="say"></div><div id="acts"></div></div>
+<div id="tools"><button id="place" hidden>Поставить здесь</button><button id="redo">Сначала</button><button id="mir">Зеркало</button><select id="cams" aria-label="Камера" hidden></select><button id="home">Меню</button></div>
+<div id="find" hidden>Наведи камеру на карточку ФизЛаб</div>
+<main id="start"><div><h1>ФизЛаб AR</h1><p>Прибор появится на твоём столе. Бери предметы рукой: сведи большой и указательный палец.</p><button id="card" class="big">С карточкой<small>Прибор стоит на карточке. Можно обойти вокруг.</small></button><button id="free" class="big alt">Без карточки<small>Наведи камеру на пустой стол.</small></button><p id="err" role="status">Загружаю приборы…</p></div></main>
+<script src="hands/hands.js"></script><script src="app.js"></script></body></html>
