@@ -2,14 +2,20 @@
    Мир предмета: эмалированные корпуса приборов, белые шкалы с делениями, красная стрелка, миллиметровка.
    Панели — серо-зелёная эмаль. Показания — белая шкала с делениями. Красный — только стрелка и вопрос.
    Шрифты системные (работает без интернета): узкий для надписей, моноширинный для чисел. */
+/* Шрифты IBM Plex (лицензия OFL 1.1, fonts/OFL-IBM-Plex.txt) лежат в программе: работают без интернета */
+@font-face{font-family:"Plex Cond";src:url(fonts/IBMPlexSansCondensed-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Plex Cond";src:url(fonts/IBMPlexSansCondensed-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Plex Cond";src:url(fonts/IBMPlexSansCondensed-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(fonts/IBMPlexMono-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(fonts/IBMPlexMono-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{
   --paper:#F7F8F4;--mm:rgba(214,104,74,.22);--mm5:rgba(214,104,74,.42);
   --enamel:rgba(47,62,58,.86);--enamel-solid:#2F3E3A;--enamel-edge:#49605A;
   --ink:#17201E;--ink2:#5B6863;--light:#EEF2EE;
   --needle:#D23A2A;--brass:#B8903F;
-  --cond:"Avenir Next Condensed","Roboto Condensed","sans-serif-condensed","Arial Narrow",-apple-system,sans-serif;
+  --cond:"Plex Cond","Avenir Next Condensed","Roboto Condensed","sans-serif-condensed","Arial Narrow",-apple-system,sans-serif;
   --text:-apple-system,"SF Pro Text","Roboto","Segoe UI",Arial,sans-serif;
-  --mono:ui-monospace,"SF Mono","Roboto Mono",Menlo,Consolas,monospace;
+  --mono:"Plex Mono",ui-monospace,"SF Mono","Roboto Mono",Menlo,Consolas,monospace;
   --pad:max(14px,env(safe-area-inset-left));--top:max(14px,env(safe-area-inset-top));--bot:max(14px,env(safe-area-inset-bottom));
 }
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
@@ -29,7 +35,7 @@ nav{position:fixed;left:var(--pad);top:var(--top);display:flex;align-items:stret
 nav::before{content:"Класс";align-self:center;padding:0 10px 0 12px;font:600 11px var(--cond);letter-spacing:.16em;text-transform:uppercase;color:rgba(238,242,238,.55)}
 nav button{position:relative;background:none;border:0;border-left:1px solid rgba(255,255,255,.08);border-radius:0;box-shadow:none;min-height:42px;padding:0 13px;display:flex;align-items:center;gap:8px;color:rgba(238,242,238,.62)}
 nav button:active{transform:none}
-nav b{font:600 18px var(--mono);color:inherit}
+nav b{font:700 19px var(--cond);color:inherit}
 nav span{display:none;color:var(--light);font-size:14px}
 nav .on{color:var(--light);background:rgba(255,255,255,.06)}nav .on span{display:inline}
 nav .on::before{content:"";position:absolute;left:13px;top:-1px;border:6px solid transparent;border-top:7px solid var(--needle);border-bottom:0}
@@ -54,7 +60,8 @@ nav .on::before{content:"";position:absolute;left:13px;top:-1px;border:6px solid
 /* вопрос, подсказка, действия */
 #bot{position:fixed;left:var(--pad);right:var(--pad);bottom:var(--bot);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;text-align:center}
 #bot button{pointer-events:auto}
-#q{background:var(--paper);color:var(--ink);border-radius:3px;border-top:3px solid var(--needle);padding:9px 16px 10px;font:600 19px/1.25 var(--cond);max-width:640px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#q{background:var(--paper);color:var(--ink);border-radius:3px;padding:9px 16px 10px;font:600 19px/1.25 var(--cond);max-width:640px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#q::before{content:"Вопрос";margin-right:10px;padding:2px 6px;border-radius:2px;background:var(--needle);color:#fff;font:600 11px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;vertical-align:3px}
 #q:empty{display:none}
 #say{font:500 14px var(--text);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85)}#say:empty{display:none}
 #acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
@@ -72,8 +79,8 @@ nav .on::before{content:"";position:absolute;left:13px;top:-1px;border:6px solid
    linear-gradient(90deg,var(--mm) 1px,transparent 1px) -1px -1px/6px 6px,
    var(--paper)}
 #start>div{max-width:460px;width:100%;background:var(--paper);padding:26px 26px 20px;box-shadow:0 0 0 1px rgba(23,32,30,.12),0 18px 40px rgba(23,32,30,.12)}
-#start .kick{font:600 12px var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
-#start h1{font:700 60px/0.95 var(--cond);letter-spacing:-.01em;margin-top:8px;color:var(--ink)}
+
+#start h1{font:700 60px/0.95 var(--cond);letter-spacing:-.01em;color:var(--ink)}
 #start h1 i{font-style:normal;color:var(--needle)}
 #start .lead{margin:12px 0 22px;font-size:17px;color:var(--ink2)}
 #start .big{display:block;width:100%;min-height:78px;padding:13px 16px;margin-bottom:10px;text-align:left;font-size:21px;background:var(--enamel-solid)}
@@ -81,6 +88,7 @@ nav .on::before{content:"";position:absolute;left:13px;top:-1px;border:6px solid
 #start .big:hover{background:#384B46}
 #start .hint{display:flex;gap:12px;align-items:center;margin-top:16px;font-size:14px;color:var(--ink2)}
 #start .hint svg{flex:none}
+#start .foot{margin-top:14px;padding-top:12px;border-top:1px solid rgba(23,32,30,.12);font-size:13px;color:var(--ink2)}
 #err{min-height:20px;margin-top:12px;font:500 13px var(--mono);color:var(--needle)}
 
 @media(max-width:820px){
@@ -91,3 +99,4 @@ nav .on::before{content:"";position:absolute;left:13px;top:-1px;border:6px solid
 @media(max-width:500px){nav .on span{display:none}nav::before{display:none}#start{padding:14px}#start>div{padding:20px 18px 16px}#start h1{font-size:50px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #q,#say{transition:opacity .6s}.quiet #say,.quiet #q{opacity:0}
+::selection{background:rgba(210,58,42,.25)}
